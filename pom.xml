@@ -84,6 +84,12 @@
                             <generatorName>spring</generatorName>
                             <apiPackage>com.ecommerce.prices.infrastructure.rest.api</apiPackage>
                             <modelPackage>com.ecommerce.prices.infrastructure.rest.dto</modelPackage>
+                            <typeMappings>
+                                <typeMapping>OffsetDateTime=java.time.LocalDateTime</typeMapping>
+                            </typeMappings>
+                            <importMappings>
+                                <importMapping>java.time.LocalDateTime=java.time.LocalDateTime</importMapping>
+                            </importMappings>
                             <configOptions>
                                 <interfaceOnly>true</interfaceOnly>
                                 <useSpringBoot4>true</useSpringBoot4>
