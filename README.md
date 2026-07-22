@@ -1,1 +1,47 @@
-# prices-api
+Ejemplo:
+
+```bash
+curl "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14T16:00:00&productId=35455&brandId=1"
+```
+
+Respuesta:
+
+```json
+{"productId":35455,"brandId":1,"priceList":2,"startDate":"2020-06-14T15:00:00","endDate":"2020-06-14T18:30:00","price":25.45,"currency":"EUR"}
+```
+
+Errores gestionados: `404` si no existe precio aplicable, `400` si faltan parámetros o son inválidos.
+
+## Casos de validación
+
+Los cinco casos del enunciado, con el precio esperado:
+
+```bash
+curl "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14T10:00:00&productId=35455&brandId=1"   # 35.50 (tarifa 1)
+curl "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14T16:00:00&productId=35455&brandId=1"   # 25.45 (tarifa 2)
+curl "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14T21:00:00&productId=35455&brandId=1"   # 35.50 (tarifa 1)
+curl "http://localhost:8080/api/v1/prices?applicationDate=2020-06-15T10:00:00&productId=35455&brandId=1"   # 30.50 (tarifa 3)
+curl "http://localhost:8080/api/v1/prices?applicationDate=2020-06-16T21:00:00&productId=35455&brandId=1"   # 38.95 (tarifa 4)
+```
+
+Tests:
+
+```bash
+./mvnw test
+```
+
+## Diseño
+
+Arquitectura hexagonal:
+
+- `domain`: modelo, puertos y excepciones de negocio. Sin dependencias de framework.
+- `application`: casos de uso. Implementa los puertos de entrada; la regla de resolución por prioridad vive aquí.
+- `infrastructure`: adaptadores. REST (controller generado desde contrato OpenAPI), persistencia (JPA/H2) y configuración de beans.
+
+API-first: el contrato (`src/main/resources/openapi/prices-api.yaml`) es la fuente de verdad; las interfaces y DTOs del adaptador REST se generan en tiempo de build.
+
+El esquema de base de datos se define en `schema.sql` (no se delega en el ORM) y los datos de ejemplo se cargan desde `data.sql`.
+
+## Git workflow
+
+Git Flow: `main` contiene solo releases etiquetadas; `develop` integra las features, cada una desarrollada en su rama `feature/*` y mergeada mediante pull request. Las versiones se estabilizan en ramas `release/*` antes de llegar a `main`.
