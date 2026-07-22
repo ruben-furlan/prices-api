@@ -12,6 +12,13 @@ spring:
   sql:
     init:
       mode: always
+  web:
+    resources:
+      static-locations: classpath:/static/, classpath:/openapi/
+
+springdoc:
+  swagger-ui:
+    url: /prices-api.yaml
 
 logging:
   level:
