@@ -11,11 +11,24 @@ Servicio REST que devuelve el precio aplicable a un producto de una cadena en un
 
 ## Ejecución
 
+Con Maven:
+
 ```bash
 ./mvnw spring-boot:run
 ```
 
-La aplicación arranca en `http://localhost:8080` e inicializa la base de datos con los datos de ejemplo.
+Con Docker:
+
+```bash
+docker build -t prices-api .
+docker run --rm -p 8080:8080 prices-api
+```
+
+La aplicación arranca en `http://localhost:8080` e inicializa la base de datos con los datos de ejemplo
+
+## Documentación de la API
+
+Con la aplicación levantada, SwaggerUI está disponible en `http://localhost:8080/swagger-ui/index.html`, servido directamente desde el contrato OpenAPI del proyecto.
 
 ## Uso
 
